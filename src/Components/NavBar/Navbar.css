@@ -1,0 +1,31 @@
+.nav-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 50px;
+    background: #3a4664;
+    position: sticky;
+    top: 0;
+    height: 15%;
+    color: white;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.nav-items{
+    display: flex;
+    gap: 50px;
+    
+}
+
+.nav-items > a{
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+
+}
+
+.nav-container > h1:hover, .nav-items > a:hover{
+    color: aquamarine;
+    transition: 0.2s ease-in-out;
+}
