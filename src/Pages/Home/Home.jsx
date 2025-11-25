@@ -1,47 +1,34 @@
 import React, { useState } from "react";
 import "./Home.css";
 
-const Home = () => {
-  const [date, setDate] = useState(Date.now);
-  const [selectedDate, setSelectedDate] = useState(null);
+const Home = ({ today = new Date(), forwardedRef, isHighlighted }) => {
   const [bookingDate, setBookingDate] = useState(null);
   const [error, setError] = useState("");
 
-  const formatDate = (timestamp) => {
-    const date = new Date(timestamp);
-    return date.toDateString();
+  const formatDate = (date) => {
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
   };
 
   const handleDateChange = (event) => {
     const selectedDateString = event.target.value;
+    setBookingDate(null);
     setError("");
 
     if (selectedDateString) {
-      const dateParts = selectedDateString.split("-");
-      if (dateParts.length === 3 && dateParts[0].length !== 4) {
-        setError("Please enter a valid date with a 4-digit year");
-        setSelectedDate(null)
-        setBookingDate(null);
-        return;
-      }
+      const selected = new Date(selectedDateString);
+      const startOfToday = new Date(today);
+      startOfToday.setHours(0, 0, 0, 0);
 
-
-      const selectedDate = new Date(selectedDateString);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0); // Compare with the start of today
-
-      if (selectedDate < today) {
+      if (selected < startOfToday) {
         setError("Please select a date from today onwards.");
-        setSelectedDate(null);
-        setBookingDate(null);
         return;
       }
 
-      setSelectedDate(selectedDate);
-      calculateBookingDate(selectedDate);
-    } else {
-      setSelectedDate(null);
-      setBookingDate(null);
+      calculateBookingDate(selected);
     }
   };
 
@@ -56,49 +43,81 @@ const Home = () => {
     }
   };
 
-  return (
-    <>
-      <div className="home-container">
-        <div className="main-heading">
-          <h1>IRCTC TICKET DATE CALCULATOR</h1>
-          <p>
-            60 Days Advance Date Calculator, Book Tickets at <a href="https://www.irctc.co.in/">IRCTC</a>
-          </p>
-        </div>
-        <div className="today-check">
-          <h1>
-            Today you can book tickets for journey date till <span>{formatDate(date + 60 * 24 * 60 * 60 * 1000)}</span>
-          </h1>
-          <p>
-            The above date is calculated assuming the train starts from the
-            starting station on the same day.
-          </p>
-          <p>
-            Calculate when you can start booking IRCTC ticket for any travel
-            date, add the booking date to your favourite calender and get
-            notified on the booking day.
-          </p>
-          <p>
-            The date on which the particular train starts from the starting
-            station should be mentioned as Date of Journey.
-          </p>
-        </div>
-        <div className="input-date">
-          <label htmlFor="trainDate">Enter the date of journey: </label>
-          <input type="date" placeholder="Enter the date of journey" name="trainDate" onChange={handleDateChange} />
-        </div>
-        x
-        <div className="booking-date">
-          {error && 
-          <h1><span>{error}</span></h1>
-          }
-          {bookingDate && (
-            <h1>Booking will open on:  <span>{formatDate(bookingDate)} 08:00 AM IST</span></h1>
-          )}
-        </div>
+  const maxBookingDate = new Date(today.getTime() + 60 * 24 * 60 * 60 * 1000);
 
-      </div>
-    </>
+  return (
+    <div className="home-container">
+      <header className="header">
+        <h1>IRCTC Ticket Date Calculator</h1>
+        <p>
+          Plan your journey by calculating the ticket booking date 60 days in
+          advance.
+        </p>
+      </header>
+
+      <main className="main-content">
+        <section
+          className={`card today-info ${isHighlighted ? "highlight" : ""}`}
+          ref={forwardedRef}
+        >
+          <h2>Today's Booking Information</h2>
+          <p>
+            Today you can book tickets for a journey up to{" "}
+            <strong>{formatDate(maxBookingDate)}</strong>.
+          </p>
+          <p className="info-text">
+            This calculation assumes the train departs from its origin station
+            on the same day.
+          </p>
+        </section>
+
+        <section className="card date-calculator">
+          <h2>Calculate Booking Date</h2>
+          <div className="input-group">
+            <label htmlFor="journeyDate">Enter your journey date:</label>
+            <input
+              type="date"
+              id="journeyDate"
+              name="journeyDate"
+              onChange={handleDateChange}
+              min={today.toISOString().split("T")[0]}
+            />
+          </div>
+          {error && <p className="error-message">{error}</p>}
+          {bookingDate && (
+            <div className="result">
+              {new Date(bookingDate).setHours(0, 0, 0, 0) <
+              new Date(today).setHours(0, 0, 0, 0) ? (
+                <p className="booking-date-result">
+                  Booking started on: {formatDate(bookingDate)}
+                </p>
+              ) : (
+                <>
+                  <p>Booking will open on:</p>
+                  <h3 className="booking-date-result">
+                    {formatDate(bookingDate)} at 08:00 AM IST
+                  </h3>
+                </>
+              )}
+            </div>
+          )}
+        </section>
+      </main>
+
+      <footer className="footer">
+        <p>
+          Book your tickets at the official{" "}
+          <a
+            href="https://www.irctc.co.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            IRCTC website
+          </a>
+          .
+        </p>
+      </footer>
+    </div>
   );
 };
 

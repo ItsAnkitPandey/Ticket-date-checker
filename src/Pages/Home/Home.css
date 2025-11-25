@@ -1,76 +1,119 @@
-.home-container{
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f0f2f5;
+    margin: 0;
+  }
+  
+  .home-container {
     display: flex;
     flex-direction: column;
-    color: rgb(60, 60, 60);
-}
-
-.main-heading{
+    min-height: 100vh;
+  }
+  
+  .header {
+    background-color: #007bff;
+    color: white;
+    padding: 2rem;
     text-align: center;
-}
-
-.main-heading > h1{
-    font-size: 40px;
-    margin-bottom: 0;
-}
-
-.main-heading > p{
-    font-size: 18px;
-    margin-top:10px;
-}
-
-.main-heading >p >a{
+  }
+  
+  .header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  
+  .header p {
+    margin: 0.5rem 0 0;
+    font-size: 1.2rem;
+  }
+  
+  .main-content {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .today-info.highlight {
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.7);
+    transform: scale(1.03);
+  }
+  
+  .today-info h2, .date-calculator h2 {
+    margin-top: 0;
+    color: #333;
+  }
+  
+  .info-text {
+    font-size: 0.9rem;
+    color: #666;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .input-group label {
+    font-weight: bold;
+  }
+  
+  .input-group input[type="date"] {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .error-message {
+    color: #d9534f;
+    font-weight: bold;
+  }
+  
+  .result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #e8f5e9;
+    border-left: 5px solid #4caf50;
+  }
+  
+  .booking-date-result {
+    color: #2e7d32;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  
+  .footer {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+  }
+  
+  .footer a {
+    color: #007bff;
     text-decoration: none;
-    color: rgb(7, 161, 110);
-    font-weight: bold;
-}
-
-.today-check{
-    text-align: center;
-}
-
-.today-check > h1{
-    font-weight: 500;
-    font-size: 40px;
-}
-
-.today-check > h1> span{
-    color: red;
-    font-weight: bold;
-}
-
-.today-check > p{
-    font-weight: 600;
-}
-
-.input-date{
-    text-align: center;
-    margin-top: 20px;
-    margin-bottom: 30px;
-}
-
-.input-date > label{
-    font-size: 35px;
-    text-align: center;
-    color: red;
-    font-weight: 500;
-}
-
-.input-date > input{
-    font-size: 40px;
-}
-
-.booking-date{
-     text-align: center;
-}
-
-.booking-date > h1>span{
-    color: red;
-}
-
-input[type="date"]{
-    border-radius: 15px;
-    padding: 10px;
-    outline: none;
-    color: #000;
-    margin-left: 20px;
-}
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  

@@ -1,18 +1,20 @@
-import React from 'react'
-import './Navbar.css'
+import React from 'react';
+import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ onTodayTicketClick }) => {
   return (
     <>
-        <div className="nav-container">
-            <h1>TicketChecker.in</h1>
-            <div className="nav-items">
-                <a href="#">Today Ticket</a>
-                <a href="#">Contact US</a>
-            </div>
+      <div className="nav-container">
+        <h1>TicketChecker.in</h1>
+        <div className="nav-items">
+          <a href="/" onClick={(e) => { e.preventDefault(); onTodayTicketClick(); }}>
+            Today Booking
+          </a>
+          <a href="/">Contact US</a>
         </div>
+      </div>
     </>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
